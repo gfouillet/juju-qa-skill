@@ -26,7 +26,7 @@ if already built:
 - **LXD / machine tests**: `make install`
 - **MicroK8s / k8s tests**: `sudo make go-install && sudo make operator-update`
 
-Run these from `$JUJU_QA_REPO`.
+Run these from the repository root (current working directory).
 
 ## juju_36
 

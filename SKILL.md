@@ -17,26 +17,17 @@ a PR with code insight and QA validation, or investigating a Juju issue.
 This skill relies on a small config file to store user-specific paths. Before
 doing any work, check whether `~/.config/juju-qa/config.sh` exists.
 
-**If the file does not exist**, ask the user for the following values (one
-question at a time):
-
-1. **Playground directory** — where QA checkouts and binaries live
-   (e.g. `~/wd/playgrounds`)
-2. **Juju fork repo path** — the local path to their `juju/juju` fork
-   (e.g. `~/wd/goland/github.com/<username>/juju`)
-3. **CI reports directory** — where to save QA reports
-   (e.g. `~/wd/playgrounds/ci-fixes`)
-
-Then create the file:
+**If the file does not exist**, create it with the default value:
 
 ```sh
 mkdir -p ~/.config/juju-qa
 cat > ~/.config/juju-qa/config.sh << 'EOF'
-JUJU_QA_PLAYGROUND=<answered value>
-JUJU_QA_REPO=<answered value>
-JUJU_QA_REPORTS=<answered value>
+JUJU_QA_REPORTS=~/wd/playgrounds/qa-reports
 EOF
 ```
+
+Inform the user of the default and let them know they can edit
+`~/.config/juju-qa/config.sh` at any time to change it.
 
 **If the file exists**, source it at the start of any shell command block:
 
@@ -44,8 +35,8 @@ EOF
 source ~/.config/juju-qa/config.sh
 ```
 
-Use `$JUJU_QA_PLAYGROUND`, `$JUJU_QA_REPO`, and `$JUJU_QA_REPORTS` throughout.
-The user can edit the file at any time to update their paths.
+Use `$JUJU_QA_REPORTS` throughout. The skill always operates from the
+**current working directory** (the local Juju repository).
 
 ## Workflows
 

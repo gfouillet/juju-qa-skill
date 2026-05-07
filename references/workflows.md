@@ -22,7 +22,7 @@ pattern:
 
 ```sh
 source ~/.config/juju-qa/config.sh
-cd $JUJU_QA_REPO/tests && ./main.sh -v -l <controller> <suite> [test_name]
+cd tests && ./main.sh -v -l <controller> <suite> [test_name]
 ```
 
 Full suite names are directory names under `tests/suites/`.

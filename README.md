@@ -47,14 +47,15 @@ Then reload inside a Copilot CLI session:
 
 ## First-Run Configuration
 
-On first use, the skill will ask you for three paths and store them in
-`~/.config/juju-qa/config.sh`. You can edit this file at any time:
+On first use, the skill creates `~/.config/juju-qa/config.sh` with a default
+value. You can edit this file at any time:
 
 ```sh
-JUJU_QA_PLAYGROUND=~/wd/playgrounds
-JUJU_QA_REPO=~/wd/goland/github.com/<your-fork>/juju
-JUJU_QA_REPORTS=~/wd/playgrounds/ci-fixes
+JUJU_QA_REPORTS=~/wd/playgrounds/qa-reports
 ```
+
+The skill always operates from the **current working directory** (your local
+Juju repository checkout).
 
 ## Requirements
 
