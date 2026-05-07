@@ -1,0 +1,7 @@
+interface:
+  display_name: "Juju QA"
+  short_description: "Run QA and review Juju PRs"
+  default_prompt: "Use the juju-qa skill to run QA for this Juju PR."
+
+policy:
+  allow_implicit_invocation: true
